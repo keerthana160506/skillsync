@@ -6,6 +6,9 @@
   <title>SkillSync</title>
 </head>
 <body>
+  {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+  {% endfor %}
   <h1>SkillSync</h1>
   <p>AI-powered resume analysis and job matching.</p>
 </body>

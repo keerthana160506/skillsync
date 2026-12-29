@@ -15,3 +15,5 @@ class TestConfig(Config):
     TESTING = True
     SECRET_KEY = "test-key"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"  # temporary database
+
+    WTF_CSRF_ENABLED = False
