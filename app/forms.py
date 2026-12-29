@@ -11,3 +11,9 @@ class RegisterForm(FlaskForm):
         "Confirm password", validators=[DataRequired(), EqualTo("password")]
     )
     submit = SubmitField("Create account")
+
+
+class LoginForm(FlaskForm):
+    email = StringField("Email", validators=[DataRequired(), Email()])
+    password = PasswordField("Password", validators=[DataRequired(), Length(max=128)])
+    submit = SubmitField("Log in")

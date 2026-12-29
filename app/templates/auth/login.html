@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | SkillSync</title>
+</head>
+<body>
+  {% for message in get_flashed_messages() %}<p>{{ message }}</p>{% endfor %}
+  <h1>Log in</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in [form.email, form.password] %}
+      <p>
+        {{ field.label }}<br>
+        {{ field() }}
+        {% for error in field.errors %}<br><small>{{ error }}</small>{% endfor %}
+      </p>
+    {% endfor %}
+    {{ form.submit() }}
+  </form>
+</body>
+</html>
