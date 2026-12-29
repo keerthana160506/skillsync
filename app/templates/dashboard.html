@@ -1,15 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard | SkillSync</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SkillSync{% endblock %}
+
+{% block content %}
   <h1>Welcome, {{ current_user.name }}</h1>
-  <form method="post" action="{{ url_for('auth.logout') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit">Log out</button>
-  </form>
-</body>
-</html>
+  <p>Here is where your resume and job matches will appear.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Resume</h2>
+      <p>No resume yet. Uploading will be available soon.</p>
+    </section>
+
+    <section class="card">
+      <h2>Job match</h2>
+      <p>No matches yet. You'll need a resume and a job description.</p>
+    </section>
+
+    <section class="card">
+      <h2>Skill gaps</h2>
+      <p>Missing skills will be listed here after your first match.</p>
+    </section>
+  </div>
+{% endblock %}
