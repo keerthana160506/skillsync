@@ -1,15 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkillSync</title>
-</head>
-<body>
-  {% for message in get_flashed_messages() %}
-        <p>{{ message }}</p>
-  {% endfor %}
+{% extends "base.html" %}
+
+{% block title %}SkillSync | Resume analysis and job matching{% endblock %}
+
+{% block content %}
   <h1>SkillSync</h1>
-  <p>AI-powered resume analysis and job matching.</p>
-</body>
-</html>
+  <p>See which of your <span class="mark">skills match the job</span> before you apply.</p>
+  <a class="btn" href="{{ url_for('auth.register') }}">Create account</a>
+{% endblock %}
