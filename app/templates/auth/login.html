@@ -1,23 +1,27 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in | SkillSync</title>
-</head>
-<body>
-  {% for message in get_flashed_messages() %}<p>{{ message }}</p>{% endfor %}
-  <h1>Log in</h1>
-  <form method="post" novalidate>
-    {{ form.hidden_tag() }}
-    {% for field in [form.email, form.password] %}
-      <p>
-        {{ field.label }}<br>
-        {{ field() }}
-        {% for error in field.errors %}<br><small>{{ error }}</small>{% endfor %}
-      </p>
-    {% endfor %}
-    {{ form.submit() }}
-  </form>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Log in | SkillSync{% endblock %}
+
+{% block content %}
+  <div class="card card-narrow">
+    <h2>Log in</h2>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+
+      {% for field in [form.email, form.password] %}
+        <div class="form-group">
+          {{ field.label }}
+          {{ field() }}
+          {% for error in field.errors %}
+            <div class="field-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      {{ form.submit(class="btn") }}
+    </form>
+
+    <p>New to SkillSync? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+{% endblock %}
